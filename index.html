@@ -2,28 +2,85 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Curfew Buck</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Curfew Buck · Orbit Cursed Studio</title>
 <meta name="description" content="A comedy stealth game about deer, divorce and HOA bylaws. Sneak through the suburbs at night with a bow, fill Sketchy Steve's orders, and don't get your shed towed.">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#07060f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230b0f14%27/%3E%3Ccircle cx=%2732%27 cy=%2738%27 r=%2714%27 fill=%27%23ff7a1a%27/%3E%3Cpath d=%27M22 24 L16 8 M22 24 L10 16 M42 24 L48 8 M42 24 L54 16%27 stroke=%27%23f4ead2%27 stroke-width=%274%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <style>
-  html, body { margin: 0; height: 100%; background: #0b0f14; overflow: hidden; }
-  canvas { display: block; width: 100vw; height: 100vh; cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+  :root { --bg: #07060f; --line: #2a2448; --text: #efe9ff; --dim: #8d87b0; --acc: #ff7a1a; }
+  * { box-sizing: border-box; }
+  /* position:fixed + overscroll-behavior stop phones from scrolling or bouncing the page while playing */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
+               font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overscroll-behavior: none; }
+  /* starfield + purple glow behind the game (same look as the studio hub) */
+  body { position: fixed; inset: 0; display: flex; flex-direction: column;
+         background: radial-gradient(900px 500px at 50% 0%, #1c1238 0%, transparent 70%),
+                     radial-gradient(1px 1px at 12% 22%, #fff8 50%, transparent 51%),
+                     radial-gradient(1px 1px at 78% 14%, #fff6 50%, transparent 51%),
+                     radial-gradient(1px 1px at 33% 78%, #fff5 50%, transparent 51%),
+                     radial-gradient(1px 1px at 88% 66%, #fff7 50%, transparent 51%),
+                     radial-gradient(1px 1px at 54% 40%, #fff4 50%, transparent 51%),
+                     var(--bg); }
+  /* slim top bar */
+  #bar { flex: 0 0 auto; height: 44px; display: flex; align-items: center; justify-content: space-between;
+         padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+         margin-top: env(safe-area-inset-top); }
+  #bar a { color: var(--dim); text-decoration: none; font-weight: 700; font-size: 13px; letter-spacing: .5px; }
+  #bar a:hover { color: var(--text); }
+  #bar .title { font-weight: 900; letter-spacing: 4px; color: var(--acc); font-size: 13px; }
+  #fs { background: none; border: 1px solid var(--line); color: var(--dim); border-radius: 8px; padding: 6px 10px;
+        font: 700 12px system-ui, sans-serif; cursor: pointer; }
+  #fs:hover { color: var(--text); border-color: var(--acc); }
+  /* the game fills the area under the bar (it lays itself out for any size) */
+  #stage { flex: 1 1 auto; min-height: 0; position: relative;
+           padding: 0 max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  canvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; border-radius: 10px; background: #0b0f14;
+           box-shadow: 0 0 0 1px var(--line), 0 20px 60px #000c, 0 0 80px #ff7a1a1a;
+           user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  /* fullscreen (from the bar or the game menu): just the game */
+  html:fullscreen #bar { display: none; }
+  html:fullscreen #stage { padding: 0; }
+  html:fullscreen canvas { border-radius: 0; box-shadow: none; }
+  /* phones: the game needs every pixel, so it goes edge to edge; very short screens drop the bar */
+  @media (max-width: 520px) { #bar .title { display: none; } }
+  @media (max-width: 700px), (max-height: 500px) { #stage { padding: 0; } canvas { border-radius: 0; box-shadow: none; } }
+  @media (max-height: 500px) { #bar { height: 30px; } #fs { padding: 3px 8px; } }
+  @media (max-height: 420px) { #bar { display: none; } }
 </style>
 </head>
 <body>
-<canvas id="game"></canvas>
-<script src="c0.0d4d307d.js"></script>
-<script src="c1.7d19f73d.js"></script>
-<script src="c2.2cff1634.js"></script>
-<script src="c3.a4aeefea.js"></script>
-<script src="c4.2b9e4201.js"></script>
-<script src="c5.177a6a8a.js"></script>
-<script src="c6.5f68bd41.js"></script>
-<script src="c7.f5ed6fb1.js"></script>
-<script src="c8.db7dfde7.js"></script>
-<script src="c9.f564a212.js"></script>
-<script src="c10.7b3ca4b8.js"></script>
+<div id="bar">
+  <a href="../" title="Back to all games">← Orbit Cursed Studio</a>
+  <span class="title">CURFEW BUCK</span>
+  <button id="fs" type="button" title="Fullscreen">⛶ Fullscreen</button>
+</div>
+<div id="stage"><canvas id="game"></canvas></div>
+<script>
+  // Fullscreen button (desktop + Android; iPhone Safari has no page fullscreen, so it hides). Uses the same element as the in-game menu option.
+  (function () {
+    var b = document.getElementById("fs"), el = document.documentElement;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!req) { b.style.display = "none"; return; }
+    b.onclick = function () {
+      if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else { var p = req.call(el); if (p && p.catch) p.catch(function () {}); }
+      b.blur();
+    };
+  })();
+</script>
+<script src="c0.3df2365b.js"></script>
+<script src="c1.76f16397.js"></script>
+<script src="c2.7a3bbd94.js"></script>
+<script src="c3.0fc8b9e4.js"></script>
+<script src="c4.55a2cb4d.js"></script>
+<script src="c5.5571a1eb.js"></script>
+<script src="c6.bbadc3e2.js"></script>
+<script src="c7.ab937940.js"></script>
+<script src="c8.31dc40fd.js"></script>
+<script src="c9.9e2fb597.js"></script>
+<script src="c10.7a4e797b.js"></script>
 </body>
 </html>
